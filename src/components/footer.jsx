@@ -101,8 +101,7 @@ const Footer = () => {
           <div className="md:px-6 pt-2 text-[#00230F]">
          
           <div className="max-w-6xl mx-auto flex gap-12 justify-center md:justify-start">
-            <p>© 2024 upbreed</p>
-
+            <p>© {new Date().getFullYear()} upbreed</p>
             <div className="flex items-start justify-center gap-2">
               <img src="/assets/lock2.png" className="h-3.5" alt="" />
               <p>Secured with SSL</p>
