@@ -6,6 +6,9 @@ import { useRouter } from "next/navigation";
 import Footer from "@/components/footer";
 import { toast } from "react-toastify"; // Import Toastify
 import "react-toastify/dist/ReactToastify.css";
+
+// Signups and contact messages go to the Upbreed Learn API (Cloudflare) and are saved in its database.
+const API_URL = "https://api.upbreedlearn.com";
 import Navbar from "@/components/navbar";
 
 function Home() {
@@ -101,10 +104,7 @@ Join us as we create a global learning ecosystem and transform education through
     setStatus("loading...");
 
     try {
-      // Mock API call
-      const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL2;
-
-      const response = await fetch(`${baseUrl}/v1/users/wait-list`, {
+      const response = await fetch(`${API_URL}/waitlist`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -169,24 +169,17 @@ Join us as we create a global learning ecosystem and transform education through
     }
 
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL2;
-      console.log("test", {
-        name,
-        email,
-        reason,
-        message,
-      })
-
-      const response = await fetch(`${baseUrl}/v1/users/contact-us`, {
+      const [firstName, ...rest] = name.trim().split(/\s+/);
+      const response = await fetch(`${API_URL}/contact`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          name,
+          firstName,
+          lastName: rest.join(" ") || "-",
           email,
-          reason,
-          message,
+          message: `Reason: ${reason}\n\n${message}`,
         }),
       });
 
